@@ -1,0 +1,27 @@
+
+
+/*
+
+12th Dec 2026 (Saturday)
+
+qno 3732  https://leetcode.com/problems/maximum-product-of-three-elements-after-one-replacement/description/?envType=daily-question&envId=2026-12-12
+
+*/
+
+class Solution {
+public:
+    long long maxProduct(vector<int>& nums) {  //tc=O(n), sc=O(1)
+        int maxEl = INT_MIN;
+        int secondMaxEl = INT_MIN;
+
+        for(int i=0; i<nums.size(); i++) {
+            if(abs(nums[i]) > maxEl) {
+                secondMaxEl = maxEl;
+                maxEl = abs(nums[i]);
+            } else if(abs(nums[i]) > secondMaxEl) {
+                secondMaxEl = abs(nums[i]);
+            }
+        }
+        return 1LL* maxEl * secondMaxEl * 1e5;
+    }
+};
